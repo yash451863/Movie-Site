@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePeek</title>
+    <link href="images/icon.png" rel="icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="newt.js"></script>
+    <script defer src="interactions.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">📽️Cine<span>Peek</span></a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movie.html">Movies</a></li>
+                        <li><a href="tvshow.html">TV Shows</a></li>
+                        <li><a href="new.html">New & Popular</a></li>
+                        <li><a href="my.html">My List</a></li>
+                    </ul>
+                </nav>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search movies...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="profile">
+                        <button class="profile-btn" id="profileBtn">
+                            <div class="profile-img guest-avatar" id="profileAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span id="profileName">Guest</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> My List</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Account Settings</a></li>
+                                <li class="divider"></li>
+                                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                <li><a href="#" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <div class="auth-header">
+                <h2>Welcome to CinePeek</h2>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Login</div>
+                <div class="auth-tab" data-tab="signup">Sign Up</div>
+            </div>
+            <div class="auth-body">
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+                    </div>
+                </form>
+                
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Unlimited Movies, TV Shows, and More.</h1>
+                <p>Watch anywhere. Cancel anytime.</p>
+                <a href="#" class="btn">Get Started <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+    <!-- studios -->
+    <div class="content-hubs-container">
+        <div class="hub-tile">
+            <img src="images/disnep.jpeg" alt="Disney">
+        </div>
+        <div class="hub-tile">
+            <img src="images/pixer.jpg" alt="Pixar">
+        </div>
+        <div class="hub-tile">
+            <img src="images/marvelstudios.jpg" alt="Marvel">
+        </div>
+        <div class="hub-tile">
+            <img src="images/starwars.png" alt="Star Wars">
+        </div>
+        <div class="hub-tile">
+            <img src="images/HBO.jpg" alt="HBO">
+        </div>
+        </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Movies -->
+        <section>
+            <h2 class="section-title">Featured Movies</h2>
+            <div class="movies-grid" id="featuredMovies">
+                <!-- Movies will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Popular Movies -->
+        <section>
+            <h2 class="section-title">Popular Now</h2>
+            <div class="movies-grid" id="popularMovies">
+                <!-- Movies will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Top Rated Movies -->
+        <section>
+            <h2 class="section-title">Top Rated</h2>
+            <div class="movies-grid" id="topRatedMovies">
+                <!-- Movies will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="" alt="Movie Poster" class="modal-poster" id="modalPoster">
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">Movie Title</h2>
+                <div class="modal-meta">
+                    <span class="rating" id="modalRating"><i class="fas fa-star"></i> 0.0</span>
+                    <span id="modalYear">2023</span>
+                    <span id="modalRuntime">120 min</span>
+                    <span id="modalGenre">Action</span>
+                </div>
+                <p class="modal-description" id="modalDescription">Movie description goes here.</p>
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <strong>Director:</strong> <span id="modalDirector">Director Name</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Cast:</strong> <span id="modalCast">Actor 1, Actor 2, Actor 3</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Release Date:</strong> <span id="modalReleaseDate">January 1, 2023</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Box Office:</strong> <span id="modalBoxOffice">$100M</span>
+                    </div>
+                </div>
+                <a href="#" class="btn">Watch Trailer <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">TV Shows</a></li>
+                        <li><a href="#">New & Popular</a></li>
+                        <li><a href="#">My List</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Preferences</a></li>
+                        <li><a href="#">Corporate Information</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Supported Devices</a></li>
+                        <li><a href="#">Activate Your Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 CinePeek. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>
